@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Review Intelligence Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+:root{
+--bg:#f5f7fb;
+--card:#ffffff;
+--text:#1f2937;
+--muted:#6b7280;
+--border:#e5e7eb;
+--accent:#6366f1;
+--alert:#f59e0b;
+}
+
+body.dark{
+--bg:#0f172a;
+--card:#1e293b;
+--text:#e5e7eb;
+--muted:#94a3b8;
+--border:#334155;
+--accent:#818cf8;
+--alert:#fbbf24;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:'Inter',sans-serif;
+background:var(--bg);
+color:var(--text);
+transition:background .25s ease,color .25s ease;
+}
+
+header{
+background:var(--card);
+padding:18px 28px;
+font-weight:600;
+font-size:20px;
+border-bottom:1px solid var(--border);
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.theme-toggle{
+background:var(--accent);
+border:none;
+color:white;
+padding:8px 14px;
+border-radius:8px;
+cursor:pointer;
+font-weight:500;
+}
+
+.container{
+padding:26px;
+max-width:1200px;
+margin:auto;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+}
+
+.card{
+background:var(--card);
+border-radius:14px;
+padding:20px;
+border:1px solid var(--border);
+box-shadow:0 6px 18px rgba(0,0,0,0.05);
+transition:transform .15s ease,box-shadow .15s ease;
+}
+
+.card:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 24px rgba(0,0,0,0.08);
+}
+
+.card h3{
+margin:0 0 10px;
+font-size:13px;
+letter-spacing:.4px;
+color:var(--muted);
+font-weight:500;
+}
+
+.metric{
+font-size:32px;
+font-weight:600;
+}
+
+.section{
+margin-top:28px;
+}
+
+.subgrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+.chart-container{
+height:220px;
+}
+
+.issue,
+.feature-row{
+display:flex;
+justify-content:space-between;
+padding:8px 0;
+border-bottom:1px solid var(--border);
+font-size:14px;
+}
+
+.review{
+font-size:14px;
+padding:10px 0;
+border-bottom:1px solid var(--border);
+}
+
+.summary{
+background:rgba(99,102,241,.08);
+padding:12px;
+border-radius:8px;
+font-size:14px;
+}
+
+.alert{
+background:rgba(245,158,11,.12);
+padding:10px 12px;
+border-radius:8px;
+margin-bottom:8px;
+font-size:14px;
+}
+
+@media(max-width:768px){
+.subgrid{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+Review Intelligence Dashboard
+<button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+</header>
+
+<div class="container">
+
+<!-- KPI METRICS -->
+<div class="grid">
+<div class="card"><h3>Total Reviews</h3><div class="metric">3,245</div></div>
+<div class="card"><h3>Average Rating</h3><div class="metric">⭐ 4.1</div></div>
+<div class="card"><h3>Positive Sentiment</h3><div class="metric">62%</div></div>
+<div class="card"><h3>Negative Reviews</h3><div class="metric">14%</div></div>
+</div>
+
+
+<!-- SENTIMENT + PLATFORM -->
+<div class="section subgrid">
+
+<div class="card">
+<h3>Sentiment Overview</h3>
+<div class="chart-container">
+<canvas id="sentimentChart"></canvas>
+</div>
+</div>
+
+<div class="card">
+<h3>Platform Breakdown</h3>
+<div class="chart-container">
+<canvas id="platformChart"></canvas>
+</div>
+</div>
+
+</div>
+
+
+<!-- ISSUES + TREND -->
+<div class="section subgrid">
+
+<div class="card">
+<h3>Top Customer Issues</h3>
+<div class="issue"><span>Battery Drain</span><span>28%</span></div>
+<div class="issue"><span>Packaging Damage</span><span>19%</span></div>
+<div class="issue"><span>Delivery Delay</span><span>15%</span></div>
+<div class="issue"><span>Size Mismatch</span><span>10%</span></div>
+</div>
+
+<div class="card">
+<h3>Rating Trend</h3>
+<div class="chart-container">
+<canvas id="ratingTrend"></canvas>
+</div>
+</div>
+
+</div>
+
+
+<!-- AI INSIGHTS -->
+<div class="section subgrid">
+
+<div class="card">
+<h3>AI Customer Voice Summary</h3>
+<div class="summary">
+Customers love the product design and camera quality. However many reviews highlight battery life issues and packaging damage.
+</div>
+</div>
+
+<div class="card">
+<h3>Feature Sentiment Analysis</h3>
+<div class="feature-row"><span>Camera</span><span>⭐⭐⭐⭐⭐</span></div>
+<div class="feature-row"><span>Battery</span><span>⭐⭐</span></div>
+<div class="feature-row"><span>Design</span><span>⭐⭐⭐⭐</span></div>
+<div class="feature-row"><span>Charging</span><span>⭐⭐</span></div>
+</div>
+
+</div>
+
+
+<!-- REVIEWS + ALERTS -->
+<div class="section subgrid">
+
+<div class="card">
+<h3>Recent Critical Reviews</h3>
+<div class="review">⭐ 1 Star — Amazon<br>Battery drains within 3 hours.</div>
+<div class="review">⭐ 2 Star — Flipkart<br>Packaging arrived damaged.</div>
+<div class="review">⭐ 1 Star — Shopify<br>Stopped working after two days.</div>
+</div>
+
+<div class="card">
+<h3>Alerts & Emerging Issues</h3>
+<div class="alert">⚠ Battery issue mentioned in 15 reviews this week</div>
+<div class="alert">⚠ Negative reviews increased by 8% in the last 7 days</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function toggleTheme(){
+ document.body.classList.toggle('dark');
+}
+
+// Sentiment Chart
+new Chart(document.getElementById('sentimentChart'),{
+ type:'doughnut',
+ data:{
+ labels:['Positive','Neutral','Negative'],
+ datasets:[{data:[62,18,20]}]
+ }
+});
+
+// Platform Chart
+new Chart(document.getElementById('platformChart'),{
+ type:'bar',
+ data:{
+ labels:['Amazon','Flipkart','Shopify'],
+ datasets:[{label:'Reviews',data:[1850,900,495]}]
+ }
+});
+
+// Rating Trend
+new Chart(document.getElementById('ratingTrend'),{
+ type:'line',
+ data:{
+ labels:['Week 1','Week 2','Week 3','Week 4'],
+ datasets:[{
+ label:'Average Rating',
+ data:[4.3,4.2,4.0,3.8],
+ tension:.3
+ }]
+ },
+ options:{
+ scales:{y:{min:3.5,max:5}}
+ }
+});
+
+</script>
+
+</body>
+</html>
